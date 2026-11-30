@@ -1,5 +1,6 @@
 package fr.renovial.backend.controller;
 
+import fr.renovial.backend.dto.request.MotDePasseRequest;
 import fr.renovial.backend.dto.request.ProfilRequest;
 import fr.renovial.backend.dto.response.ProfilResponse;
 import fr.renovial.backend.model.Utilisateur;
@@ -34,5 +35,13 @@ public class ProfilController {
                                                          @RequestBody ProfilRequest request) {
         log.debug("REST request to update profil of utilisateur {}", utilisateur.getIdUtilisateur());
         return ResponseEntity.ok(profilService.modifierProfil(utilisateur.getIdUtilisateur(), request));
+    }
+
+    @PutMapping("/mot-de-passe")
+    public ResponseEntity<Void> changerMotDePasse(@AuthenticationPrincipal Utilisateur utilisateur,
+                                                  @RequestBody MotDePasseRequest request) {
+        log.debug("REST request to change password of utilisateur {}", utilisateur.getIdUtilisateur());
+        profilService.changerMotDePasse(utilisateur.getIdUtilisateur(), request);
+        return ResponseEntity.noContent().build();
     }
 }

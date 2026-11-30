@@ -43,6 +43,10 @@ public class DevisService implements IDevisService {
         if (request.travaux() == null || request.travaux().isEmpty()) {
             throw new IllegalArgumentException("Aucun travail sélectionné.");
         }
+        // findById(null) lance une erreur 500 : on vérifie avant
+        if (request.idTypeBien() == null) {
+            throw new IllegalArgumentException("Le type de bien est obligatoire.");
+        }
 
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 
