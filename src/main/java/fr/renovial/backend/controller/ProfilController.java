@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-// Profil de l'utilisateur connecté : l'id vient du token, jamais de l'URL
 @RestController
 @RequestMapping("/api/profil")
 @RequiredArgsConstructor

@@ -1,4 +1,3 @@
-# 1) Construction du .jar avec Maven (JDK 17)
 FROM eclipse-temurin:17-jdk AS build
 WORKDIR /app
 COPY .mvn .mvn
@@ -7,7 +6,6 @@ RUN chmod +x mvnw && ./mvnw -q dependency:go-offline
 COPY src src
 RUN ./mvnw -q -DskipTests package
 
-# 2) Image finale : seulement Java et le .jar
 FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=build /app/target/backend-0.0.1-SNAPSHOT.jar app.jar

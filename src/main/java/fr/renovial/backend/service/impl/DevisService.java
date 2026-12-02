@@ -43,7 +43,6 @@ public class DevisService implements IDevisService {
         if (request.travaux() == null || request.travaux().isEmpty()) {
             throw new IllegalArgumentException("Aucun travail sélectionné.");
         }
-        // findById(null) lance une erreur 500 : on vérifie avant
         if (request.idTypeBien() == null) {
             throw new IllegalArgumentException("Le type de bien est obligatoire.");
         }
@@ -152,7 +151,6 @@ public class DevisService implements IDevisService {
         );
     }
 
-    // Liste de tous les devis pour l'administrateur, du plus récent au plus ancien
     @Override
     public List<DevisAdminResponse> getTousLesDevis() {
         return devisRepository.findAllByOrderByDateCreationDesc().stream()
@@ -160,7 +158,6 @@ public class DevisService implements IDevisService {
                 .toList();
     }
 
-    // Devis du client connecté, du plus récent au plus ancien
     @Override
     public List<DevisAdminResponse> getMesDevis(Integer idUtilisateur) {
         return devisRepository.findByUtilisateurIdUtilisateurOrderByDateCreationDesc(idUtilisateur).stream()
@@ -168,8 +165,6 @@ public class DevisService implements IDevisService {
                 .toList();
     }
 
-    // Détail d'un devis du client connecté. Le devis d'un autre client donne le même message
-    // que un devis inexistant : on ne dit pas qu'il existe.
     @Override
     public DevisDetailResponse getMonDevis(Integer idDevis, Integer idUtilisateur) {
         Devis devis = devisRepository.findById(idDevis)
@@ -199,8 +194,6 @@ public class DevisService implements IDevisService {
                 lignes);
     }
 
-    // L'admin accepte ou refuse un devis qui est encore en attente.
-    // Le commentaire est lu par le client ; il est obligatoire pour un refus.
     @Override
     public DevisAdminResponse changerStatut(Integer idDevis, String code, String commentaire) {
         if (!"ACCEPTE".equals(code) && !"REFUSE".equals(code)) {

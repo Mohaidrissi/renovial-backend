@@ -18,7 +18,6 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 
-// Un devis sans type de bien doit donner une erreur 400 (IllegalArgumentException), plus une erreur 500
 @ExtendWith(MockitoExtension.class)
 class DevisSansTypeBienTest {
 

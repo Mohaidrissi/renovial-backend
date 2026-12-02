@@ -6,9 +6,6 @@ spring:
     username: sa
     password:
     driverClassName: org.h2.Driver
-  mail:
-    host: localhost # rien n'est envoyé pendant les tests (le JavaMailSender est simulé)
-    port: 1025
   jpa:
     hibernate:
       ddl-auto: update
@@ -27,8 +24,6 @@ server:
 application:
   cors:
     origines: http://localhost:*
-  contact:
-    destinataire: contact@renovial.test
   security:
     jwt:
       secret: mysupersecretkeymysupersecretkey123

@@ -9,7 +9,6 @@ import java.util.List;
 public interface IPrestationService {
     List<PrestationResponse> getServicesActifs();
 
-    // Partie admin
     List<PrestationResponse> getTousLesServices();
     List<UniteResponse> getUnites();
     PrestationResponse creerService(ServiceRequest request);

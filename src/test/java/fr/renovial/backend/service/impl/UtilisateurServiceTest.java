@@ -39,7 +39,7 @@ class UtilisateurServiceTest {
         UtilisateurAdminResponse reponse = utilisateurService.changerActif(5, false, 1);
 
         assertFalse(reponse.actif());
-        assertFalse(client.isEnabled()); // Spring Security refusera ce compte
+        assertFalse(client.isEnabled());
         verify(userRepository).save(client);
     }
 

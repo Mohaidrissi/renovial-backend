@@ -36,9 +36,9 @@ class ProfilServiceTest {
 
         ProfilResponse profil = profilService.modifierProfil(5, new ProfilRequest("  Mohamed  ", "0601020304"));
 
-        assertEquals("Mohamed", profil.nom()); // les espaces sont retirés
+        assertEquals("Mohamed", profil.nom());
         assertEquals("0601020304", profil.telephone());
-        assertEquals("client@renovial.test", profil.email()); // l'email ne change pas
+        assertEquals("client@renovial.test", profil.email());
         verify(userRepository).save(client);
     }
 
@@ -65,7 +65,7 @@ class ProfilServiceTest {
 
         profilService.changerMotDePasse(5, new MotDePasseRequest("ancienMdp1", "nouveauMdp1"));
 
-        assertEquals("hash-nouveau", client.getMotDePasse()); // jamais le mot de passe en clair
+        assertEquals("hash-nouveau", client.getMotDePasse());
         verify(userRepository).save(client);
     }
 

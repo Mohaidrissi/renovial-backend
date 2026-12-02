@@ -29,7 +29,6 @@ public class PrestationService implements IPrestationService {
                 .toList();
     }
 
-    // Admin : tous les services, même ceux désactivés
     @Override
     public List<PrestationResponse> getTousLesServices() {
         return serviceRepository.findAllByOrderByNomAsc().stream()
@@ -55,7 +54,6 @@ public class PrestationService implements IPrestationService {
         return versResponse(serviceRepository.save(service));
     }
 
-    // Pas de suppression : les anciens devis gardent leurs lignes. On désactive avec actif = false.
     @Override
     public PrestationResponse modifierService(Integer idService, ServiceRequest request) {
         verifier(request);
@@ -68,7 +66,6 @@ public class PrestationService implements IPrestationService {
         return versResponse(serviceRepository.save(service));
     }
 
-    // Règles communes à la création et à la modification (limites = colonnes en base)
     private void verifier(ServiceRequest request) {
         if (request.nom() == null || request.nom().isBlank() || request.nom().trim().length() > 100) {
             throw new IllegalArgumentException("Le nom est obligatoire (100 caractères maximum).");
@@ -89,7 +86,7 @@ public class PrestationService implements IPrestationService {
                 ? null : request.description().trim());
         service.setPrixUnitaire(request.prixUnitaire());
         service.setEconomieEnergie(Boolean.TRUE.equals(request.economieEnergie()));
-        service.setActif(!Boolean.FALSE.equals(request.actif())); // actif par défaut
+        service.setActif(!Boolean.FALSE.equals(request.actif()));
         service.setUnite(unite);
     }
 

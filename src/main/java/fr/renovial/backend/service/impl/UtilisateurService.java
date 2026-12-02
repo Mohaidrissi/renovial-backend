@@ -24,7 +24,6 @@ public class UtilisateurService implements IUtilisateurService {
                 .toList();
     }
 
-    // Bloquer = actif à false : le compte ne peut plus se connecter, et son token est refusé (JwtAuthFilter)
     @Override
     public UtilisateurAdminResponse changerActif(Integer idUtilisateur, Boolean actif, Integer idAdminConnecte) {
         if (actif == null) {

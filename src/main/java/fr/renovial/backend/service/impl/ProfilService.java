@@ -24,7 +24,6 @@ public class ProfilService implements IProfilService {
         return versResponse(trouver(idUtilisateur));
     }
 
-    // Le client change son nom et son téléphone. Les limites sont celles des colonnes en base.
     @Override
     public ProfilResponse modifierProfil(Integer idUtilisateur, ProfilRequest request) {
         String nom = request.nom() == null ? "" : request.nom().trim();
@@ -44,7 +43,6 @@ public class ProfilService implements IProfilService {
         return versResponse(utilisateur);
     }
 
-    // Même règle qu'à l'inscription : 8 caractères minimum. L'ancien mot de passe doit être le bon.
     @Override
     public void changerMotDePasse(Integer idUtilisateur, MotDePasseRequest request) {
         String ancien = request.ancienMotDePasse() == null ? "" : request.ancienMotDePasse();

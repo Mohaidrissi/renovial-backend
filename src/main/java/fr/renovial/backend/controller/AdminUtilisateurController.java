@@ -17,7 +17,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
-// Réservé à l'admin : /api/admin/** demande ROLE_ADMIN (SecurityConfiguration)
 @RestController
 @RequestMapping("/api/admin/utilisateurs")
 @RequiredArgsConstructor

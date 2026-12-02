@@ -35,14 +35,12 @@ public class DevisController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    // Le client connecté voit seulement ses devis : l'id vient du token, pas de l'URL
     @GetMapping("/mes-devis")
     public ResponseEntity<List<DevisAdminResponse>> getMesDevis(@AuthenticationPrincipal Utilisateur utilisateur) {
         log.debug("REST request to get devis of utilisateur {}", utilisateur.getIdUtilisateur());
         return ResponseEntity.ok(devisService.getMesDevis(utilisateur.getIdUtilisateur()));
     }
 
-    // Détail d'un devis : le service vérifie que le devis appartient bien au client connecté
     @GetMapping("/mes-devis/{idDevis}")
     public ResponseEntity<DevisDetailResponse> getMonDevis(@PathVariable Integer idDevis,
                                                            @AuthenticationPrincipal Utilisateur utilisateur) {

@@ -16,7 +16,6 @@ public record DevisDetailResponse(
         BigDecimal totalTtc,
         List<Ligne> lignes
 ) {
-    // Une ligne de travaux du devis
     public record Ligne(
             String service,
             BigDecimal quantite,

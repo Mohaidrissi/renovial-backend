@@ -47,8 +47,8 @@ class PrestationServiceTest {
         PrestationResponse cree = prestationService.creerService(
                 new ServiceRequest("  Isolation des combles ", null, new BigDecimal("30.00"), true, null, "M2"));
 
-        assertEquals("Isolation des combles", cree.nom()); // espaces retirés
-        assertTrue(cree.actif());                          // actif par défaut
+        assertEquals("Isolation des combles", cree.nom());
+        assertTrue(cree.actif());
         assertEquals("M2", cree.unite().code());
     }
 
